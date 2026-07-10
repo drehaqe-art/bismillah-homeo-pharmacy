@@ -1,0 +1,1 @@
+ALTER TABLE public.patients ADD COLUMN father_or_husband_name TEXT;

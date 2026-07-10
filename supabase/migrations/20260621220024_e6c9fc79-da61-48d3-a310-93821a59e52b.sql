@@ -1,0 +1,2 @@
+ALTER TABLE public.patients ADD COLUMN IF NOT EXISTS patient_code TEXT;
+CREATE UNIQUE INDEX IF NOT EXISTS patients_user_code_unique ON public.patients(user_id, patient_code) WHERE patient_code IS NOT NULL;

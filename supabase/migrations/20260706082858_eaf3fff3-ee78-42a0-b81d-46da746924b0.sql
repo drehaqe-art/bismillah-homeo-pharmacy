@@ -1,0 +1,2 @@
+ALTER TABLE public.transactions DROP CONSTRAINT IF EXISTS transactions_txn_type_check;
+ALTER TABLE public.transactions ADD CONSTRAINT transactions_txn_type_check CHECK (txn_type = ANY (ARRAY['income'::text, 'expense'::text, 'charge'::text, 'sale_receipt'::text, 'purchase_payment'::text, 'sale_refund'::text, 'purchase_refund'::text]));

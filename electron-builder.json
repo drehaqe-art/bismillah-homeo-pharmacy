@@ -1,0 +1,41 @@
+{
+  "appId": "com.bismillah.homeo",
+  "productName": "Bismillah Homeo Pharmacy",
+  "copyright": "© ${author}",
+  "directories": {
+    "output": "electron-dist",
+    "buildResources": "electron"
+  },
+  "files": [
+    "electron/**/*",
+    ".output/**/*",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": ".output/server",
+      "to": "server"
+    },
+    {
+      "from": ".output/public",
+      "to": "public"
+    }
+  ],
+  "win": {
+    "target": [
+      { "target": "nsis", "arch": ["x64"] }
+    ],
+    "icon": "electron/icon.png",
+    "artifactName": "BismillahHomeoPharmacy-Setup-${version}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "বিসমিল্লাহ হোমিও ফার্মেসী"
+  },
+  "asar": true,
+  "compression": "maximum"
+}
